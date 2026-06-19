@@ -49,4 +49,4 @@ params = {
           "weight_l1": 10,
           }
 
-params["ap_pos"] = np.load("data/40ue_56aps/ap_locations.npy")
+params["ap_pos"] = np.load("data/ap_locations.npy")

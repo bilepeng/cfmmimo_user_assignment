@@ -90,19 +90,7 @@ def train():
     if args.num_data_samples is not None:
         params["num_data_samples"] = int(args.num_data_samples)
 
-    # if the dataset path is passed as an argument, load data from the specified path
-    if args.dataset_path is not None:
-        params["data_available"] = True
-        chunks = len(os.listdir(path))
-        if chunks == 0:
-            print(f'data not available at the specified directory {path}')
-        else:
-            params["num_samples_chunks"] = np.ceil(params["num_data_samples"] / chunks)
-
     model = GNNRecursive(params, device)
-    # debug
-    # model.load_state_dict(
-    #     torch.load("results/02-03-2025_21-49-41/model_160001.pt", map_location=device)["model_state_dict"])
 
     model.to(device)
 
